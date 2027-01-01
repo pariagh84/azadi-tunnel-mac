@@ -55,7 +55,7 @@ struct AzadiHome: View {
         .sheet(isPresented: $choosing) { RegionSheet(tunnel: tunnel, region: $region) { if tunnel.isOn { connect() } }.environment(\.look, look) }
         .sheet(isPresented: $sharing) { ShareSheet(tunnel: tunnel).environment(\.look, look) }
         .onAppear { tunnel.connectNow = connect }
-        .modifier(Shell(tunnel: tunnel, look: look, width: 420, height: 780))
+        .modifier(Shell(tunnel: tunnel, look: look, width: 420, height: 830))
     }
 
     private func connect() { tunnel.connect(["mode": "psiphon", "region": region]) }
@@ -121,6 +121,7 @@ struct AzadiHome: View {
                         Image(systemName: "chevron.up.chevron.down").font(.system(size: 11, weight: .bold)).foregroundStyle(look.muted)
                     }
                 }.buttonStyle(RowButton())
+                Tools(tunnel: tunnel)
                 Choices(tunnel: tunnel, sharing: $sharing)
             }.padding(.horizontal, 18).padding(.bottom, 20)
         }
